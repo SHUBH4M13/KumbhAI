@@ -1,8 +1,12 @@
 import React from "react";
 import { PrimaryButton } from "./PrimaryButton";
 import { SecondaryButton } from "./SecondaryButton";
+import { useNavigate } from "react-router-dom";
 
 export default function HeroSection() {
+
+  const navigate = useNavigate();
+
   return (
     <section className="w-full min-h-screen bg-background text-text-primary flex items-center justify-center px-6">
 
@@ -30,11 +34,15 @@ export default function HeroSection() {
         </p>
 
         <div className="flex justify-center gap-4 pt-4">
-          <PrimaryButton>
+          <PrimaryButton onClick={ () => {
+            navigate("/lost")
+          }}>
             Report Missing
           </PrimaryButton>
 
-          <SecondaryButton>
+          <SecondaryButton onClick={ () => {
+            navigate("/find")
+          }}>
             Find your item
           </SecondaryButton>
         </div>
